@@ -18,6 +18,8 @@ Deploy the frontend from the repository root to Vercel using `vercel.json`, and 
 
 Requirements: Node.js 20+, npm, Docker Desktop (for the MongoDB replica set), and development credentials for Firebase, Razorpay, and Cloudinary.
 
+When installing backend dependencies for Docker or CI, run `npm ci --omit=dev` from `wardrowave-backend/`. Keep `package.json` and `package-lock.json` synchronized whenever dependencies change.
+
 1. Configure `wardrowave-backend/.env` from `wardrowave-backend/.env.example`.
 2. Start MongoDB and the API from `wardrowave-backend/` with `docker compose up --build`, or start MongoDB with `docker compose up -d mongodb mongo-init` and run `npm run dev` in that directory.
 3. To seed sample catalog data, configure verified Firebase admin credentials, Cloudinary, and `ADMIN_EMAILS`; place 1–8 real JPEG/PNG/WebP photos (up to 5 MiB each) in `wardrowave-backend/seed-images`, then run `npm run create-indexes` and `npm run seed -- --images ./seed-images` from `wardrowave-backend/`. Optionally set `SEED_TEST_USER_EMAIL` to an existing verified Firebase customer account. See `wardrowave-backend/README.md` for details.
